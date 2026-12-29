@@ -46,11 +46,12 @@ This project defines three AWS CloudFormation stacks via CDK:
 
 ## Deploying
 
-`cdk deploy` builds the server image from the sibling `../forceteki` checkout using that repo's `Dockerfile`. Dependencies are installed and the server is compiled inside Docker, so you don't need to run `npm install` or `npm run build` in forceteki first.
+`cdk deploy` builds the server image from the sibling `../forceteki` checkout using that repo's `Dockerfile`. Dependencies are installed, the server is compiled and the card data is generated inside Docker, so you don't need to run `npm install` or `npm run build` in forceteki first.
 
 1. Start Docker Desktop.
 2. Check out `../forceteki` at the commit you want to deploy.
-3. Make sure `../forceteki/test/json` is current: run `npm run get-cards` there if `card-data-version.txt`, `fetchdata.js` or `mockdata.js` changed. The image build fails with a clear message if it's stale.
-4. Run `cdk deploy KarabastDevStack` or `cdk deploy KarabastMainStack`.
+3. Run `cdk deploy KarabastDevStack` or `cdk deploy KarabastMainStack`.
+
+A forceteki commit from before its card data was committed ([forceteki#3289](https://github.com/SWU-Karabast/forceteki/pull/3289)) builds its image from your `../forceteki/test/json` instead: run `npm run get-cards` there first if `card-data-version.txt`, `fetchdata.js` or `mockdata.js` changed. The image build fails with a clear message if it's stale.
 
 To test the image locally before deploying, see `DOCKER.md` in forceteki.
